@@ -4,17 +4,11 @@ import PackageDescription
 let package = Package(
     name: "trigonometry",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
-    products: [
-        .library(name: "Trigonometry", targets: ["Trigonometry"]),
-        .library(name: "Trigonometry Foundation Integration", targets: ["Trigonometry Foundation Integration"]),
-        .library(name: "Trigonometry Test Support", targets: ["Trigonometry Test Support"]),
-    ],
+    products: [.library(name: "Trigonometry", targets: ["Trigonometry"])],
     dependencies: [],
     targets: [
         .target(name: "Trigonometry", dependencies: [], path: "Sources/Trigonometry"),
-        .target(name: "Trigonometry Foundation Integration", dependencies: [.target(name: "Trigonometry")], path: "Sources/Trigonometry Foundation Integration"),
-        .target(name: "Trigonometry Test Support", dependencies: [.target(name: "Trigonometry")], path: "Tests/Support"),
-        .testTarget(name: "Trigonometry Tests", dependencies: [.target(name: "Trigonometry"), .target(name: "Trigonometry Test Support")], path: "Tests/Trigonometry Tests"),
+        .testTarget(name: "Trigonometry Tests", dependencies: [.target(name: "Trigonometry")], path: "Tests/Trigonometry Tests"),
     ],
     swiftLanguageModes: [.v6]
 )
