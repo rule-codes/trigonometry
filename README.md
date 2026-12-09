@@ -1,6 +1,6 @@
 # trigonometry
 
-Use this package when generic code needs the circular or hyperbolic functions of a floating-point scalar without choosing a math library: constrain to `Trigonometry.Circular`, `Trigonometry.Hyperbolic`, or both at once with `Trigonometry.Protocol`, and let the scalar type supply the implementation. The package ships the contract only, no conformances, so each conforming scalar brings its own backend. For angles that carry their unit in the type, use swift-angle, which builds on these protocols; for exponentials and logarithms, use swift-exponential.
+Use this package when generic code needs the circular or hyperbolic functions of a floating-point scalar without choosing a math library: constrain to `Trigonometry.Circular`, `Trigonometry.Hyperbolic`, or both at once with `Trigonometry.Protocol`, and let the scalar type supply the implementation. The package ships the contract only, no conformances, so each conforming scalar brings its own backend. For angles that carry their unit in the type, use angle, which builds on these protocols; for exponentials and logarithms, use exponential.
 
 ## Laws
 
