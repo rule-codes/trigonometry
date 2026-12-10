@@ -59,7 +59,7 @@ extension Trigonometry.Laws {
     }
 
     @inlinable
-    public static func domain<T: Trigonometry.Hyperbolic>(hyperbolic _: T.Type) -> Bool {
+    public static func bounds<T: Trigonometry.Hyperbolic>(hyperbolic _: T.Type) -> Bool {
         T.acosh(0).isNaN
             && T.acosh(-1).isNaN
             && T.atanh(2).isNaN
@@ -88,9 +88,24 @@ extension Trigonometry.Laws {
     }
 
     @inlinable
-    public static func zero<T: Trigonometry.Hyperbolic>(hyperbolic _: T.Type) -> Bool {
+    public static func parity<T: Trigonometry.Hyperbolic>(hyperbolic _: T.Type) -> Bool {
         negativeZero(T.sinh(-T.zero))
             && negativeZero(T.tanh(-T.zero))
             && T.cosh(-T.zero) == 1
+    }
+}
+
+extension Trigonometry.Laws {
+
+    @inlinable
+    public static func gudermannian<T: Trigonometry.`Protocol`>(
+        _: T.Type,
+        within tolerance: T = 16 * .ulpOfOne
+    ) -> Bool {
+        [T(-2), T(-1) / 2, T.zero, T(1) / 4, T(1), T(3)].allSatisfy { x in
+            let angle = T.atan(T.sinh(x))
+            return near(T.sin(angle), T.tanh(x), within: tolerance)
+                && near(T.cos(angle), 1 / T.cosh(x), within: tolerance)
+        }
     }
 }

@@ -28,10 +28,11 @@ Class: atom.
 
 ## Laws
 
+- `Trigonometry.Laws.bounds(hyperbolic:)`
 - `Trigonometry.Laws.domain(circular:)`
-- `Trigonometry.Laws.domain(hyperbolic:)`
+- `Trigonometry.Laws.gudermannian(_:within:)`
 - `Trigonometry.Laws.limits(hyperbolic:)`
+- `Trigonometry.Laws.parity(hyperbolic:)`
 - `Trigonometry.Laws.principal(circular:within:)`
 - `Trigonometry.Laws.radians(circular:within:)`
 - `Trigonometry.Laws.zero(circular:within:)`
-- `Trigonometry.Laws.zero(hyperbolic:)`

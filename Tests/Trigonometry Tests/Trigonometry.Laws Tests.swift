@@ -9,6 +9,9 @@ extension `Trigonometry.Laws Tests` {
 
     @Suite
     struct `Every conformer keeps the laws of Trigonometry.Hyperbolic` {}
+
+    @Suite
+    struct `Every conformer keeps the laws of Trigonometry.Protocol` {}
 }
 
 extension `Trigonometry.Laws Tests`.`Every conformer keeps the laws of Trigonometry.Circular` {
@@ -42,8 +45,8 @@ extension `Trigonometry.Laws Tests`.`Every conformer keeps the laws of Trigonome
 
     @Test
     func `A hyperbolic argument outside the real domain yields NaN`() {
-        #expect(Trigonometry.Laws.domain(hyperbolic: Double.self))
-        #expect(Trigonometry.Laws.domain(hyperbolic: Float.self))
+        #expect(Trigonometry.Laws.bounds(hyperbolic: Double.self))
+        #expect(Trigonometry.Laws.bounds(hyperbolic: Float.self))
     }
 
     @Test
@@ -54,7 +57,16 @@ extension `Trigonometry.Laws Tests`.`Every conformer keeps the laws of Trigonome
 
     @Test
     func `The hyperbolic functions preserve signed zero`() {
-        #expect(Trigonometry.Laws.zero(hyperbolic: Double.self))
-        #expect(Trigonometry.Laws.zero(hyperbolic: Float.self))
+        #expect(Trigonometry.Laws.parity(hyperbolic: Double.self))
+        #expect(Trigonometry.Laws.parity(hyperbolic: Float.self))
+    }
+}
+
+extension `Trigonometry.Laws Tests`.`Every conformer keeps the laws of Trigonometry.Protocol` {
+
+    @Test
+    func `The circular and hyperbolic functions meet in the Gudermannian function`() {
+        #expect(Trigonometry.Laws.gudermannian(Double.self))
+        #expect(Trigonometry.Laws.gudermannian(Float.self))
     }
 }
