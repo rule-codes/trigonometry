@@ -1,5 +1,3 @@
-public import Trigonometry
-
 #if canImport(Darwin)
     import Darwin
     extension Swift::Double: Trigonometry.`Protocol` {
@@ -16,21 +14,6 @@ public import Trigonometry
         public static func asinh(_ x: Double) -> Double { Darwin.asinh(x) }
         public static func acosh(_ x: Double) -> Double { Darwin.acosh(x) }
         public static func atanh(_ x: Double) -> Double { Darwin.atanh(x) }
-    }
-    extension Swift::Float: Trigonometry.`Protocol` {
-        public static func sin(_ x: Float) -> Float { Darwin.sinf(x) }
-        public static func cos(_ x: Float) -> Float { Darwin.cosf(x) }
-        public static func tan(_ x: Float) -> Float { Darwin.tanf(x) }
-        public static func asin(_ x: Float) -> Float { Darwin.asinf(x) }
-        public static func acos(_ x: Float) -> Float { Darwin.acosf(x) }
-        public static func atan(_ x: Float) -> Float { Darwin.atanf(x) }
-        public static func atan2(_ y: Float, _ x: Float) -> Float { Darwin.atan2f(y, x) }
-        public static func sinh(_ x: Float) -> Float { Darwin.sinhf(x) }
-        public static func cosh(_ x: Float) -> Float { Darwin.coshf(x) }
-        public static func tanh(_ x: Float) -> Float { Darwin.tanhf(x) }
-        public static func asinh(_ x: Float) -> Float { Darwin.asinhf(x) }
-        public static func acosh(_ x: Float) -> Float { Darwin.acoshf(x) }
-        public static func atanh(_ x: Float) -> Float { Darwin.atanhf(x) }
     }
 #elseif canImport(Glibc)
     import Glibc
@@ -49,20 +32,39 @@ public import Trigonometry
         public static func acosh(_ x: Double) -> Double { Glibc.acosh(x) }
         public static func atanh(_ x: Double) -> Double { Glibc.atanh(x) }
     }
-    extension Swift::Float: Trigonometry.`Protocol` {
-        public static func sin(_ x: Float) -> Float { Glibc.sinf(x) }
-        public static func cos(_ x: Float) -> Float { Glibc.cosf(x) }
-        public static func tan(_ x: Float) -> Float { Glibc.tanf(x) }
-        public static func asin(_ x: Float) -> Float { Glibc.asinf(x) }
-        public static func acos(_ x: Float) -> Float { Glibc.acosf(x) }
-        public static func atan(_ x: Float) -> Float { Glibc.atanf(x) }
-        public static func atan2(_ y: Float, _ x: Float) -> Float { Glibc.atan2f(y, x) }
-        public static func sinh(_ x: Float) -> Float { Glibc.sinhf(x) }
-        public static func cosh(_ x: Float) -> Float { Glibc.coshf(x) }
-        public static func tanh(_ x: Float) -> Float { Glibc.tanhf(x) }
-        public static func asinh(_ x: Float) -> Float { Glibc.asinhf(x) }
-        public static func acosh(_ x: Float) -> Float { Glibc.acoshf(x) }
-        public static func atanh(_ x: Float) -> Float { Glibc.atanhf(x) }
+#elseif canImport(Musl)
+    import Musl
+    extension Swift::Double: Trigonometry.`Protocol` {
+        public static func sin(_ x: Double) -> Double { Musl.sin(x) }
+        public static func cos(_ x: Double) -> Double { Musl.cos(x) }
+        public static func tan(_ x: Double) -> Double { Musl.tan(x) }
+        public static func asin(_ x: Double) -> Double { Musl.asin(x) }
+        public static func acos(_ x: Double) -> Double { Musl.acos(x) }
+        public static func atan(_ x: Double) -> Double { Musl.atan(x) }
+        public static func atan2(_ y: Double, _ x: Double) -> Double { Musl.atan2(y, x) }
+        public static func sinh(_ x: Double) -> Double { Musl.sinh(x) }
+        public static func cosh(_ x: Double) -> Double { Musl.cosh(x) }
+        public static func tanh(_ x: Double) -> Double { Musl.tanh(x) }
+        public static func asinh(_ x: Double) -> Double { Musl.asinh(x) }
+        public static func acosh(_ x: Double) -> Double { Musl.acosh(x) }
+        public static func atanh(_ x: Double) -> Double { Musl.atanh(x) }
+    }
+#elseif canImport(Android)
+    import Android
+    extension Swift::Double: Trigonometry.`Protocol` {
+        public static func sin(_ x: Double) -> Double { Android.sin(x) }
+        public static func cos(_ x: Double) -> Double { Android.cos(x) }
+        public static func tan(_ x: Double) -> Double { Android.tan(x) }
+        public static func asin(_ x: Double) -> Double { Android.asin(x) }
+        public static func acos(_ x: Double) -> Double { Android.acos(x) }
+        public static func atan(_ x: Double) -> Double { Android.atan(x) }
+        public static func atan2(_ y: Double, _ x: Double) -> Double { Android.atan2(y, x) }
+        public static func sinh(_ x: Double) -> Double { Android.sinh(x) }
+        public static func cosh(_ x: Double) -> Double { Android.cosh(x) }
+        public static func tanh(_ x: Double) -> Double { Android.tanh(x) }
+        public static func asinh(_ x: Double) -> Double { Android.asinh(x) }
+        public static func acosh(_ x: Double) -> Double { Android.acosh(x) }
+        public static func atanh(_ x: Double) -> Double { Android.atanh(x) }
     }
 #elseif canImport(ucrt)
     import ucrt
@@ -81,21 +83,6 @@ public import Trigonometry
         public static func acosh(_ x: Double) -> Double { ucrt.acosh(x) }
         public static func atanh(_ x: Double) -> Double { ucrt.atanh(x) }
     }
-    extension Swift::Float: Trigonometry.`Protocol` {
-        public static func sin(_ x: Float) -> Float { ucrt.sinf(x) }
-        public static func cos(_ x: Float) -> Float { ucrt.cosf(x) }
-        public static func tan(_ x: Float) -> Float { ucrt.tanf(x) }
-        public static func asin(_ x: Float) -> Float { ucrt.asinf(x) }
-        public static func acos(_ x: Float) -> Float { ucrt.acosf(x) }
-        public static func atan(_ x: Float) -> Float { ucrt.atanf(x) }
-        public static func atan2(_ y: Float, _ x: Float) -> Float { ucrt.atan2f(y, x) }
-        public static func sinh(_ x: Float) -> Float { ucrt.sinhf(x) }
-        public static func cosh(_ x: Float) -> Float { ucrt.coshf(x) }
-        public static func tanh(_ x: Float) -> Float { ucrt.tanhf(x) }
-        public static func asinh(_ x: Float) -> Float { ucrt.asinhf(x) }
-        public static func acosh(_ x: Float) -> Float { ucrt.acoshf(x) }
-        public static func atanh(_ x: Float) -> Float { ucrt.atanhf(x) }
-    }
 #else
-    #error("A test-only reference math backend is required on this platform")
+    #error("Trigonometry needs a C math library on this platform")
 #endif
