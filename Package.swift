@@ -10,7 +10,16 @@ let package = Package(
     ],
     dependencies: [],
     targets: [
-        .target(name: "Trigonometry", dependencies: [], path: "Sources/Trigonometry"),
+        .target(
+            name: "Trigonometry",
+            dependencies: [.target(name: "Trigonometry Shims")],
+            path: "Sources/Trigonometry"
+        ),
+        .target(
+            name: "Trigonometry Shims",
+            path: "Sources/Trigonometry Shims",
+            publicHeadersPath: "include"
+        ),
         .target(
             name: "Trigonometry Test Support",
             dependencies: [.target(name: "Trigonometry")],
