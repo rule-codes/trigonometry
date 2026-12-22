@@ -4,6 +4,14 @@ Use this package when generic code needs the circular or hyperbolic functions of
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/trigonometry", branch: "main")`
+- `.product(name: "Trigonometry", package: "trigonometry")`
+- `.product(name: "Trigonometry Test Support", package: "trigonometry")`
+
 ## Products
 
 - `Trigonometry` (library)
@@ -25,6 +33,10 @@ Class: atom.
 - `Trigonometry.Circular` (protocol)
 - `Trigonometry.Hyperbolic` (protocol)
 - `Trigonometry.Protocol` (protocol)
+
+### Trigonometry_Test_Support
+
+- `Trigonometry.Laws` (enum)
 
 ## Laws
 
