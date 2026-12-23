@@ -34,4 +34,20 @@ TRIGONOMETRY_SHIM float trigonometry_acoshf(float x) { return __builtin_acoshf(x
 TRIGONOMETRY_SHIM float trigonometry_atanhf(float x) { return __builtin_atanhf(x); }
 TRIGONOMETRY_SHIM float trigonometry_atan2f(float y, float x) { return __builtin_atan2f(y, x); }
 
+#if !defined(_WIN32) && !defined(__ANDROID__) && (defined(__i386__) || defined(__x86_64__))
+TRIGONOMETRY_SHIM long double trigonometry_sinl(long double x) { return __builtin_sinl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_cosl(long double x) { return __builtin_cosl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_tanl(long double x) { return __builtin_tanl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_asinl(long double x) { return __builtin_asinl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_acosl(long double x) { return __builtin_acosl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_atanl(long double x) { return __builtin_atanl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_sinhl(long double x) { return __builtin_sinhl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_coshl(long double x) { return __builtin_coshl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_tanhl(long double x) { return __builtin_tanhl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_asinhl(long double x) { return __builtin_asinhl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_acoshl(long double x) { return __builtin_acoshl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_atanhl(long double x) { return __builtin_atanhl(x); }
+TRIGONOMETRY_SHIM long double trigonometry_atan2l(long double y, long double x) { return __builtin_atan2l(y, x); }
+#endif
+
 #endif
