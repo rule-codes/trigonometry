@@ -2,7 +2,6 @@ public import Trigonometry
 
 extension Trigonometry {
 
-    @frozen
     public enum Laws {}
 }
 
