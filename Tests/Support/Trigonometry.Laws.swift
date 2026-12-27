@@ -30,6 +30,7 @@ extension Trigonometry.Laws {
             && T.tan(0) == 0
             && near(T.sin(.pi / 2), 1, within: tolerance)
             && near(T.cos(.pi), -1, within: tolerance)
+            && near(T.tan(.pi / 4), 1, within: tolerance)
     }
 
     @inlinable
