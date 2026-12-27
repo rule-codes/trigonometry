@@ -13,7 +13,8 @@ let package = Package(
         .target(
             name: "Trigonometry",
             dependencies: [.target(name: "Trigonometry Shims")],
-            path: "Sources/Trigonometry"
+            path: "Sources/Trigonometry",
+            swiftSettings: [.enableExperimentalFeature("Extern")]
         ),
         .target(
             name: "Trigonometry Shims",
